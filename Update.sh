@@ -316,10 +316,8 @@ fi
 #Void linux                         #Grün
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function voidbased {
-if  [[ -n $(which xtools 2>> /dev/null) ]] &&  [[ -f $(which xbps-install 2>> /dev/null) ]]; then #binary is xbps-install not xbps
-    #return
-    elif [[ -f $(which xbps-install 2>> /dev/null) ]] && [[ ! -n $(which xtools 2>> /dev/null) ]]; then
-        echo -e "${RED}Please install xtools via ''sudo xbps-install -S xtools'' it is requiered to restart services after an update ${NC}"
+if [[ -f $(which xbps-install 2>> /dev/null) ]] && [[ ! -n $(which xtools 2>> /dev/null) ]]; then #binary is xbps-install not xbps
+    echo -e "${RED}Please install xtools via 'sudo xbps-install -S xtools' it is required to restart services after an update${NC}"
 fi
 
 if [[ -f $(which xbps-install 2>> /dev/null) ]]; then
@@ -332,7 +330,11 @@ if [[ -f $(which xbps-install 2>> /dev/null) ]]; then
     elif [ "$xbps_update" == "J" ] ||  [ "$xbps_update" == "j" ] || [ "$xbps_update" == "" ] ; then
         xbps-install -Su #updates repos
         xbps-install -Su #must be run again to actually install the updates
-        xcheckrestart #xtools must be installed to restart the procceses with this command
+        if command -v xcheckrestart >/dev/null 2>&1; then
+            xcheckrestart #xtools must be installed to restart the procceses with this command
+        else
+            echo -e "${Orange}Skipped service-restart check (xtools not installed).${NC}"
+        fi
     fi
 fi
 #echo "7"
