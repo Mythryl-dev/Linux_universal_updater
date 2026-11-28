@@ -261,9 +261,9 @@ fi
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function susebased {
 if [[ -f $(which zypper 2>> /dev/null) ]]; then
-    echo -e "${GREEN}-----------------------------------------------------${NC}"
-    echo -e "${GREEN}|${NC} Would you like to update your Packages?            ${GREEN}|${NC}"
-    echo -e "${GREEN}-----------------------------------------------------${NC}"
+    echo -e "${Green}-----------------------------------------------------${NC}"
+    echo -e "${Green}|${NC} Would you like to update your Packages?            ${Green}|${NC}"
+    echo -e "${Green}-----------------------------------------------------${NC}"
     read -p "[J/n] " zypper_dup
     if  [ "$zypper_dup" == "n" ]; then
         return
@@ -302,7 +302,7 @@ if [[ -f $(which dnf 2>> /dev/null) ]] && [[ -f $(which yum 2>> /dev/null) ]] ; 
         elif [ "$dnf_frontend" == "4" ]; then
             cd ~
             exit
-        elif [ "$dnf_frontend" == "5" ]; then
+        elif [ "$dnf_frontend" == "3" ]; then
             return
         else
             echo "Invalid option selected."
@@ -316,16 +316,16 @@ fi
 #Void linux                         #Grün
 #------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 function voidbased {
-if  [[ -n $(which xtools 2>> /dev/null) ]] &&  [[ -f $(which xpbs 2>> /dev/null) ]]; then
-    return
-    elif [[ -f $(which xpbs 2>> /dev/null) ]] && [[ ! -n $(which xtools 2>> /dev/null) ]]; then
-        echo -e "${RED}Please install xtools via ''sudo xbps-install xtools'' it is requiered to restart services after an update ${NC}"
+if  [[ -n $(which xtools 2>> /dev/null) ]] &&  [[ -f $(which xbps-install 2>> /dev/null) ]]; then #binary is xbps-install not xbps
+    #return
+    elif [[ -f $(which xbps-install 2>> /dev/null) ]] && [[ ! -n $(which xtools 2>> /dev/null) ]]; then
+        echo -e "${RED}Please install xtools via ''sudo xbps-install -S xtools'' it is requiered to restart services after an update ${NC}"
 fi
 
-if [[ -f $(which xpbs 2>> /dev/null) ]]; then
-    echo -e "${GREEN}-----------------------------------------------------${NC}"
-    echo -e "${GREEN}|${NC} Would you like to update your Packages?            ${GREEN}|${NC}"
-    echo -e "${GREEN}-----------------------------------------------------${NC}"
+if [[ -f $(which xbps-install 2>> /dev/null) ]]; then
+    echo -e "${Green}-----------------------------------------------------${NC}"
+    echo -e "${Green}|${NC} Would you like to update your Packages?            ${Green}|${NC}"
+    echo -e "${Green}-----------------------------------------------------${NC}"
     read -p "[J/n] " xbps_update
     if  [ "$xbps_update" == "n" ]; then
         return
