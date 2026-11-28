@@ -2,7 +2,7 @@
 
 #------------------------------------------------
 # Mythryl's Universal Linux Updater
-# Script Version: 13
+# Script Version: 14
 # Copyright (c) 2026 Mythryl-dev
 #------------------------------------------------
 
