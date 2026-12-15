@@ -32,13 +32,16 @@ The script automatically detects your distro and offers relevant update options.
 - Waydroid
 - atuin
 # Setup
-To set up the script enter the following command into your terminal:
-
+To set up the script for Shell only enter the following command into your terminal:
 ```
 sudo wget -O /usr/bin/update https://raw.githubusercontent.com/Mythryl-dev/Linux_universal_updater/refs/heads/main/Update.sh && sudo chmod 755 /usr/bin/update
 ```
+or for a Setup with System-Menu entry
+```
+wget -O - https://raw.githubusercontent.com/Mythryl-dev/Linux_universal_updater/refs/heads/main/installer.sh | sudo bash
+```  
+afterwards restart your terminal by simply closing it and reopening it.  
 
-afterwards restart your terminal by simply closing it and reopening it
 
 # How to use ?
 Simply enter
@@ -49,7 +52,18 @@ sudo update
 
 into your shell, the script will then start automaticly execute itself
 
+
+
+
+
+
+## Licenses
+
+- All code in this repository is licensed under the MPL-2.0 (see [LICENSE](LICENSE)).
+- The icon `icon/system-software-update.svg` is from the KDE Breeze
+  icon theme, copyright KDE, and is licensed under the LGPL-3.0-or-later
+  (see [LICENSE-LGPL-3.0.txt](icon/LICENSE-LGPL-3.0.txt)).
+
 # Notes
 This script is not finished yet as can be seen in the Documentation contained in the script itself
 Therefore please be patient if some feature are missing or not yet working properly.
-
