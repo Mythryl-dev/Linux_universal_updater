@@ -16,9 +16,9 @@ fi
 
 BASE_URL="https://raw.githubusercontent.com/Mythryl-dev/Linux_universal_updater/refs/heads/main"
 
-# 1) Install the updater itself (in /usr/local/bin, the standard place for local admin scripts)
-wget -O /usr/local/bin/update "$BASE_URL/Update.sh"
-chmod 755 /usr/local/bin/update
+# 1) Install the updater itself (in /usr/bin, the standard place for local package manager scripts)
+wget -O /usr/bin/update "$BASE_URL/Update.sh"
+chmod 755 /usr/bin/update
 
 # 2) Install the icon so the menu entry resolves on ANY desktop environment,
 #    not just ones that already ship the Breeze theme
@@ -36,7 +36,7 @@ cat > /usr/share/applications/mythryl-updater.desktop <<'EOF'
 [Desktop Entry]
 Name=Mythryl's Universal Updater
 Comment=Multi-Distro Update Utility
-Exec=sudo /usr/local/bin/update
+Exec=sudo /usr/bin/update
 Icon=system-software-update
 Terminal=true
 Type=Application
